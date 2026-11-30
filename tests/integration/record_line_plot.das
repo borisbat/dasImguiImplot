@@ -42,7 +42,7 @@ def pan_drag(app : ImguiApp; from_pt : tuple<float; float>; to_pt : tuple<float;
     }
     ev |> push(JV((t_ms = endt + 80,  kind = "button", button = 0, action = "release")))
     ev |> push(JV((t_ms = endt + 180, kind = "move", x = to_pt._0, y = to_pt._1)))
-    post_command(app, "imgui_mouse_play", JV((events = ev)))
+    post_command(app, "imgui_mouse_play", JV((events <- ev)))
     wait_for_mouse_idle(app)
 }
 
@@ -59,7 +59,7 @@ def double_click(app : ImguiApp; pt : tuple<float; float>) {
         JV((t_ms = 80,  kind = "button", button = 0, action = "press")),
         JV((t_ms = 120, kind = "button", button = 0, action = "release")),
         JV((t_ms = 160, kind = "move", x = pt._0, y = pt._1))]
-    post_command(app, "imgui_mouse_play", JV((events = ev)))
+    post_command(app, "imgui_mouse_play", JV((events <- ev)))
     wait_for_mouse_idle(app)
 }
 

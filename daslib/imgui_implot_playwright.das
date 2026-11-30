@@ -120,7 +120,7 @@ def private continuous_axis_drag(app : ImguiApp; from_pt : tuple<float; float>; 
     }
     ev |> push(JV((t_ms = endt + 80,  kind = "button", button = 0, action = "release")))
     ev |> push(JV((t_ms = endt + 180, kind = "move", x = to_pt._0, y = to_pt._1)))
-    post_command(app, "imgui_mouse_play", JV((events = ev)))
+    post_command(app, "imgui_mouse_play", JV((events <- ev)))
     wait_for_mouse_idle(app)
     unsafe { delete ev; }
 }
@@ -292,7 +292,7 @@ def public legend_toggle(s : PlotSession; series : string) {
     return if (wait_for_legend_hover(s, series) == null)
     var events : array<JsonValue?>
     click_at(events, 0, center)
-    post_command(s.app, "imgui_mouse_play", JV((events = events)))
+    post_command(s.app, "imgui_mouse_play", JV((events <- events)))
     unsafe { delete events; }
     wait_for_mouse_idle(s.app)
 }
