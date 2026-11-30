@@ -44,7 +44,7 @@ def box_zoom(app : ImguiApp; from_pt : tuple<float; float>; to_pt : tuple<float;
     }
     ev |> push(JV((t_ms = endt + 80,  kind = "button", button = 1, action = "release")))
     ev |> push(JV((t_ms = endt + 180, kind = "move", x = to_pt._0, y = to_pt._1)))
-    post_command(app, "imgui_mouse_play", JV((events = ev)))
+    post_command(app, "imgui_mouse_play", JV((events <- ev)))
     wait_for_mouse_idle(app)
     unsafe { delete ev; }
 }
